@@ -213,3 +213,14 @@ page; each word is that word's picture from the printed Madinah Mushaf). `qcf/qc
 word codes (`code_v2` from `https://api.quran.com/api/v4/verses/by_page/<page>?words=true&word_fields=code_v2`); the
 page fonts load from `https://static.qurancdn.com/fonts/quran/hafs/v2/woff2/p<page>.woff2` the first time a page is
 read and the installed app keeps them. Until a page's font is there (offline), the ayah shows in the app's own font.
+
+## Rebuilding without the tafsir folders
+
+`build.py` reads the tafsir from `tafsir/` (ik, mx, zkb, mxb) when present; otherwise it uses `tafsir_gz.json`, the same
+tafsir already compressed, kept from a build, so the app can always be rebuilt from this repository alone.
+
+## Allahu Akbar in the Bangla dhikr
+
+At the app owner's request, the Hisn al-Muslim Bangla shows Allahu Akbar as "আল্লাহ মহান" (and kabira as "অতীব মহান"),
+the wording the book itself uses in duas 106 and 152, instead of "আল্লাহ সবচেয়ে বড়". `build.py` (`hisn_bn_corrected`)
+makes this change only in entries whose Arabic says akbar; the source file `hisn_bn_app.json` is unchanged.
